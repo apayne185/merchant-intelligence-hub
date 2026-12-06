@@ -30,7 +30,7 @@ dependencies = [
     # Point-in-time fact store.
     "duckdb>=1.5,<3",
     # EDGAR client.
-    "httpx==0.28.1",
+    "httpx==0.29.0",
 
     # API
     "fastapi==0.165.0",
