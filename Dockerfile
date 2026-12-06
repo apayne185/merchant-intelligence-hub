@@ -20,7 +20,7 @@ FROM ghcr.io/astral-sh/uv:0.13.10@sha256:a3ea1357342c1a4bf9a0c53a3deb1b55379aefa
 # --platform pinned on both stages: a plain `docker build` on an arm64 laptop
 # would otherwise produce an image that only fails once Fargate (X86_64 in
 # terraform/ecs.tf) tries to run it.
-FROM --platform=linux/amd64 python:3.13-slim-trixie@sha256:e48f59cdba69a3cbd9ed2cf0f348d90d45a8d350d98134cf1070bc106ee9ed90 AS builder
+FROM --platform=linux/amd64 python:3.13-slim-trixie@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7 AS builder
 
 COPY --from=uv /uv /uvx /bin/
 
@@ -54,7 +54,7 @@ COPY src/ ./src/
 
 # Must stay the same image as the builder stage: the venv's interpreter
 # symlinks point at this base's /usr/local/bin/python3.13.
-FROM --platform=linux/amd64 python:3.13-slim-trixie@sha256:e48f59cdba69a3cbd9ed2cf0f348d90d45a8d350d98134cf1070bc106ee9ed90 AS runtime
+FROM --platform=linux/amd64 python:3.13-slim-trixie@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7 AS runtime
 
 ARG VERSION=dev
 ARG REVISION=unknown
